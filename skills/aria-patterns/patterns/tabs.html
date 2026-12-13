@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs pattern</title>
+  <style>
+    :root { --ink: #1c1b22; --muted: #55535f; --paper: #fbfaf8; --card: #ffffff; --line: #77757f; --accent: #1f4fbf; --danger: #a8201a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 40rem; margin-inline: auto; }
+    button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 0.375rem; color: var(--ink); background: var(--card); font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    [role="tablist"] { display: flex; flex-wrap: wrap; gap: 0.25rem; border-block-end: 1px solid var(--line); }
+    [role="tab"] { border-color: transparent; border-radius: 0.375rem 0.375rem 0 0; background: transparent; }
+    [role="tab"][aria-selected="true"] { border-color: var(--line); border-block-end: 3px solid var(--accent); background: var(--card); font-weight: 600; }
+    [role="tabpanel"] { padding: 1rem 0.25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="heading">Plans</h1>
+    <div role="tablist" aria-labelledby="heading">
+      <button type="button" role="tab" id="tab-monthly" aria-controls="panel-monthly" aria-selected="true">Monthly</button>
+      <button type="button" role="tab" id="tab-yearly" aria-controls="panel-yearly" aria-selected="false" tabindex="-1">Yearly</button>
+      <button type="button" role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false" tabindex="-1">Team</button>
+    </div>
+    <div role="tabpanel" id="panel-monthly" aria-labelledby="tab-monthly" tabindex="0"><p>Pay each month and stop at any time.</p></div>
+    <div role="tabpanel" id="panel-yearly" aria-labelledby="tab-yearly" tabindex="0" hidden><p>Pay once a year.</p></div>
+    <div role="tabpanel" id="panel-team" aria-labelledby="tab-team" tabindex="0" hidden><p>One bill for the whole team.</p></div>
+  </main>
+  <script>
+    // Only the selected tab is in the Tab order (roving tabindex). Arrow keys move and select.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      for (const other of tabs) {
+        const selected = other === tab;
+        other.setAttribute("aria-selected", String(selected));
+        if (selected) other.removeAttribute("tabindex");
+        else other.setAttribute("tabindex", "-1");
+        document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+      }
+      tab.focus();
+    }
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const step = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (step === undefined) return;
+        event.preventDefault();
+        select(tabs[(step + tabs.length) % tabs.length]);
+      });
+    }
+  </script>
+</body>
+</html>
