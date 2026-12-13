@@ -1,0 +1,7 @@
+{
+  "name": "skill-pack-ux-a11y",
+  "owner": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "plugins": [
+    { "name": "ux-a11y", "source": "./", "description": "Accessibility skills for coding agents, with WCAG 2.2 gates that never pass silently.", "version": "0.1.0" }
+  ]
+}

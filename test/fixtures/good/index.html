@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a table</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header><a href="#main">Skip to content</a> <nav aria-label="Main"><ul><li><a href="/menu">Menu</a></li></ul></nav></header>
+  <main id="main">
+    <h1>Book a table</h1>
+    <h2>Your details</h2>
+    <form action="/book" method="post">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button>Book</button>
+    </form>
+    <h2>See the room</h2>
+    <video controls src="room.mp4"><track kind="captions" src="room.vtt" srclang="en" label="English"></video>
+  </main>
+</body>
+</html>

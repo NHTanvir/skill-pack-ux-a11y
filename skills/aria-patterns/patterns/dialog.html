@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modal dialog pattern</title>
+  <style>
+    :root { --ink: #1c1b22; --muted: #55535f; --paper: #fbfaf8; --card: #ffffff; --line: #77757f; --accent: #1f4fbf; --danger: #a8201a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 40rem; margin-inline: auto; }
+    button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 0.375rem; color: var(--ink); background: var(--card); font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    #backdrop { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgb(28 27 34 / 0.6); overflow: auto; }
+    #dialog { max-width: 28rem; padding: 1.5rem; border-radius: 0.5rem; background: var(--card); }
+    #dialog h2 { margin-block-start: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .danger { border-color: var(--danger); color: #ffffff; background: var(--danger); }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <h1>Project settings</h1>
+    <p>Deleting a project also deletes its files.</p>
+    <button type="button" id="trigger" aria-haspopup="dialog">Delete project...</button>
+    <p id="result" role="status"></p>
+  </main>
+  <div id="backdrop" hidden>
+    <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-text" tabindex="-1">
+      <h2 id="dialog-title">Delete this project?</h2>
+      <p id="dialog-text">The project and its files are removed. You can't undo this.</p>
+      <div class="actions">
+        <button type="button" id="cancel">Keep project</button>
+        <button type="button" id="confirm" class="danger">Delete project</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // If you can, use <dialog> and showModal(): the browser then does this focus work for you.
+    const page = document.getElementById("page");
+    const trigger = document.getElementById("trigger");
+    const backdrop = document.getElementById("backdrop");
+    const dialog = document.getElementById("dialog");
+    const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']";
+
+    function open() {
+      backdrop.hidden = false;
+      page.setAttribute("inert", "");
+      document.getElementById("cancel").focus(); // the safe choice, not the destructive one
+    }
+    function close(message = "") {
+      backdrop.hidden = true;
+      page.removeAttribute("inert"); // first, because an inert trigger can't take the focus
+      trigger.focus();
+      document.getElementById("result").textContent = message;
+    }
+    document.addEventListener("keydown", (event) => {
+      if (backdrop.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      } else if (event.key === "Tab") {
+        const items = [...dialog.querySelectorAll(FOCUSABLE)];
+        const at = items.indexOf(document.activeElement);
+        const leaves = at < 0 || at === (event.shiftKey ? 0 : items.length - 1);
+        if (!leaves) return;
+        event.preventDefault();
+        items.at(event.shiftKey ? -1 : 0).focus();
+      }
+    });
+    trigger.addEventListener("click", open);
+    document.getElementById("cancel").addEventListener("click", () => close());
+    document.getElementById("confirm").addEventListener("click", () => close("Project deleted."));
+  </script>
+</body>
+</html>
