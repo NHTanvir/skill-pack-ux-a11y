@@ -1,0 +1,9 @@
+{
+  "name": "ux-a11y",
+  "version": "0.1.0",
+  "description": "Accessibility skills for coding agents, with WCAG 2.2 gates that never pass silently.",
+  "author": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
+  "homepage": "https://github.com/NHTanvir/skill-pack-ux-a11y",
+  "repository": "https://github.com/NHTanvir/skill-pack-ux-a11y",
+  "license": "MIT"
+}
