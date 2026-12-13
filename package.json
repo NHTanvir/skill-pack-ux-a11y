@@ -1,0 +1,56 @@
+{
+  "name": "skill-pack-ux-a11y",
+  "version": "0.1.0",
+  "description": "skill-pack-ux-a11y is a TypeScript skill pack with fail-closed WCAG 2.2 gates that help AI agents build accessible UI.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "ai-agents",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "wcag22",
+    "axe-core",
+    "aria",
+    "aria-patterns",
+    "ux",
+    "inclusive-design",
+    "codex",
+    "skill-md",
+    "typescript"
+  ],
+  "homepage": "https://github.com/NHTanvir/skill-pack-ux-a11y",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NHTanvir/skill-pack-ux-a11y.git"
+  },
+  "license": "MIT",
+  "author": "NHTanvir",
+  "type": "module",
+  "bin": {
+    "skill-pack-ux-a11y": "skills/a11y-router/scripts/a11y-gate.mjs"
+  },
+  "files": [
+    "skills",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --external:jsdom --external:axe-core --format=esm --target=node22 --legal-comments=inline --outfile=skills/a11y-router/scripts/a11y-gate.mjs",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check": "npm run -s typecheck && npm run -s build && npm test"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}
